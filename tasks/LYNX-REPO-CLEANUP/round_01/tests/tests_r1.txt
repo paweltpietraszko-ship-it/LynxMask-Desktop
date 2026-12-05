@@ -1,0 +1,16 @@
+Audyt `LYNX-REPO-CLEANUP` na `b834e2b4f1a499e40ab7e9deacf201bc954a19c4`, względem `0433e3f`.
+
+1. **Zakres diffu zgodny z briefem.** `git diff --name-status 0433e3f b834e2b` zwrócił 138 wpisów `D` w dokładnie 13 wskazanych katalogach. Lista usuniętych plików pokrywa się z `TASK_SCOPE`. Jedyne wpisy `A` to `tasks/LYNX-REPO-CLEANUP/brief.md` i `repo_before.hash` w tym samym katalogu. Brak zmian poza tym zakresem. `git diff --name-status b834e2b 75b8604` wykazał wyłącznie dodanie `DELIVERY.md`.
+
+2. **F1 — poza briefem pozostało 19 odwołań do 5 usuniętych plików.** `git grep -I -inE` po 13 identyfikatorach, z uwzględnieniem separatorów `/` i `\`, znalazł te ścieżki w 7 zachowanych raportach `gate`, w sekcjach `IMPORTERS_FOR_REVIEW`:
+   - `LYNX-GUARD-A/round_01/gate_r1.txt`–`gate_r5.txt` wskazują `measure_run.py`, `firma_sweep.py` i `tests_r2_repro.py`.
+   - `LYNX-HERBERT-NET/round_01/implementation/gate.txt` wskazuje `firma_sweep.py` i `tests_r2_repro.py`.
+   - `LYNX-NAMES-DICT-CLEAN/round_01/implementation/gate_r1.txt` wskazuje `repro_bill_r3.py` i `repro_polish_r4.py`.
+
+   Są to historyczne wpisy zawierające pełne ścieżki. Wszystkie pięć celów figuruje w diffie jako `D`, więc kryterium braku ścieżek poza briefem nie jest spełnione. `git show origin/main:BOARD.md` na `1c7da65` nie zawiera ścieżek do żadnego z 13 usuniętych katalogów.
+
+3. **Wszystkie 9 pozostawionych katalogów jest bez zmian.** `git diff --name-status 0433e3f b834e2b -- <9 ścieżek>` dał pusty wynik, również przy porównaniu z `75b8604`. `git ls-files -- <9 ścieżek>` potwierdził obecność wszystkich dziewięciu katalogów.
+
+4. **Nie znalazłem czynnej zależności wymagającej zachowania któregoś z 13 katalogów.** `git grep` po konstrukcjach ścieżek z `tasks` oraz nazwach usuniętych skryptów i danych nie wykazał, by zachowany kod lub test ładował usunięty plik. Testy OCR nadal wskazują zachowane `LYNX-OCR-GATE-COMPARE` i `LYNX-OCR-PARITY-STEP2`. `git show 0433e3f:backend/tests/test_ocr_cascade_probe.py` potwierdził, że odwołanie do brakującego `LYNX-OCR-CASCADE/measure` istniało już w bazie. Sprawdzenie było statyczne.
+
+WERDYKT: FAIL (F1)

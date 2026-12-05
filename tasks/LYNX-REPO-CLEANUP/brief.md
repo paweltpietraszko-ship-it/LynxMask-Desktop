@@ -9,6 +9,8 @@ Usuwane: ADDR-REVERSED, AMOUNT-OCR-MULT, AMOUNTS-NUMBERS, FIRMA-FILTER-FIX, FIRM
 
 Kryterium: żadna ścieżka do pliku z tych katalogów nie występuje w BOARD.md, ODLOZONE.md, CODEX_HANDOFF.md, CODEX_START_HERE.md, ARCHITECT_START_HERE.md, README.md, arch/*.md ani w kodzie/testach `backend/` (sprawdzone `grep "tasks/LYNX-…"` i `ROOT / "tasks"`). W kodzie zostają tylko komentarze z ID Tasku (pochodzenie zmiany) — to nie ścieżki.
 
+Doprecyzowanie po Codex r1 (F1): zapisane wyniki dawnych uruchomień `gate.py` (`tasks/<id>/round_*/**/gate*.txt`, sekcja `IMPORTERS_FOR_REVIEW`) to zamrożone zapisy historyczne stanu repo w chwili tamtego Tasku. Nie są wczytywane przez kod, testy ani instrukcje, a ich edycja fałszowałaby historię. Kryterium „brak ścieżek” dotyczy czynnych odwołań (kod, testy, dokumenty prowadzące pracę), nie takich zapisów.
+
 ## Zostają (nadal wskazywane)
 - OCR-GATE-COMPARE, OCR-PARITY-STEP2 — testy ładują z nich skrypty `measure/`;
 - NAMES-DICT-CLEAN — `osoba_not_person.py` wskazuje `clean_names.py`;
@@ -21,7 +23,7 @@ Kryterium: żadna ścieżka do pliku z tych katalogów nie występuje w BOARD.md
 
 ## Odbiór (Codex)
 - `git diff --stat 0433e3f HEAD` — wyłącznie usunięcia w 13 katalogach + pliki tego Tasku;
-- `grep -rn "tasks/LYNX-<id>"` dla 13 ID w repo — brak ścieżek poza tym briefem;
+- `grep -rn "tasks/LYNX-<id>"` dla 13 ID w repo — brak czynnych ścieżek poza tym briefem (zapisy `gate*.txt` dawnych Tasków wyłączone — patrz doprecyzowanie);
 - testy zbierane przez pytest.ini bez zmian względem main (usunięte pliki nie są importowane).
 
 TASK_SCOPE:
@@ -166,3 +168,4 @@ TASK_SCOPE:
 - tasks/LYNX-REPO-CLEANUP/brief.md
 - tasks/LYNX-REPO-CLEANUP/repo_before.hash
 - tasks/LYNX-REPO-CLEANUP/round_01/implementation/DELIVERY.md
+- tasks/LYNX-REPO-CLEANUP/round_01/tests/tests_r1.txt
