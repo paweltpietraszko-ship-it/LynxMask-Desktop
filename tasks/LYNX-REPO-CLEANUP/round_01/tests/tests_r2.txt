@@ -1,0 +1,14 @@
+Audyt r2 `LYNX-REPO-CLEANUP` na `1eb683c41c13ab252f258d98786be0ea7c1f41e9`. Commit implementacji to `b834e2b`, baza to `0433e3f`.
+
+1. **Doprecyzowanie F1 jest uzasadnione.** `git grep` po 13 identyfikatorach, z oboma separatorami ścieżek, potwierdził 19 trafień do pięciu usuniętych plików. Wszystkie są w sekcjach `IMPORTERS_FOR_REVIEW` siedmiu raportów z dawnych SHA. Pięć raportów GUARD-A daje 15 trafień, HERBERT-NET dwa, a NAMES-DICT-CLEAN dwa. `gate.py` buduje tę sekcję ze skanu plików `.py` i zapisuje ją jako wynik (`gate.py:296–325`, `362–377`). W zachowanym kodzie, testach, skryptach ani wskazanych dokumentach roboczych nie znalazłem odczytu tych wpisów lub odwołania do któregoś z pięciu usuniętych plików. `firma_sweep` w BOARD i dokumentacji HerBERT opisuje wcześniejsze pomiary. Bieżący krok w BOARD wskazuje `herbert_measure.py` z historii merge. Wszystkie 19 wpisów można zachować w oryginalnej postaci. F1 zamknięty.
+
+2. **Diff rundy zawiera dokładnie dwa pliki.** `git diff --name-status 75b8604 1eb683c` zwrócił:
+
+   ```text
+   M  tasks/LYNX-REPO-CLEANUP/brief.md
+   A  tasks/LYNX-REPO-CLEANUP/round_01/tests/tests_r1.txt
+   ```
+
+3. **Ocena punktów 1, 3 i 4 z r1 pozostaje aktualna.** Diff `0433e3f..1eb683c` zawiera 138 usunięć w 13 katalogach, zgodnych co do pliku z `TASK_SCOPE`, oraz cztery dodane pliki bieżącego Tasku. `git ls-files` potwierdził obecność wszystkich dziewięciu zachowanych katalogów, a diff względem bazy dla tych katalogów jest pusty. W statycznym sprawdzeniu nie znalazłem czynnej zależności od usuniętych plików. Odwołanie `test_ocr_cascade_probe.py:9` do brakującego `LYNX-OCR-CASCADE/measure` istniało już w bazie i leży poza zakresem tych usunięć. Audyt był wyłącznie statyczny.
+
+WERDYKT: PASS
